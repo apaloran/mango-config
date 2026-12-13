@@ -1,0 +1,83 @@
+/* Minimal Tokyo Night-ish bar (inspired by Zeibytes) */
+@define-color bg    #101119;
+@define-color bg2   #161826;
+@define-color fg    #a9b1d6;
+@define-color muted #565f89;
+@define-color blk   #32344a;
+@define-color red   #f7768e;
+@define-color grn   #9ece6a;
+@define-color ylw   #e0af68;
+@define-color blu   #7aa2f7;
+@define-color mag   #ad8ee6;
+@define-color cyn   #7dcfff;
+
+* {
+  font-family: "Iosevka Nerd Font", "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  min-height: 0;
+}
+
+window#waybar {
+  background: @bg;
+  color: @fg;
+  border-bottom: 2px solid @blk;
+}
+
+tooltip {
+  background: @bg2;
+  color: @fg;
+  border: 1px solid @blk;
+}
+
+#custom-arch {
+  color: @cyn;
+  padding: 0 10px 0 6px;
+}
+
+#workspaces button {
+  padding: 0 8px;
+  margin: 4px 2px;
+  color: @muted;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+#workspaces button.active {
+  color: @bg;
+  background: @blu;
+}
+
+#workspaces button.urgent {
+  color: @bg;
+  background: @red;
+}
+
+#workspaces button:hover {
+  color: @fg;
+  background: @blk;
+  box-shadow: none;
+}
+
+#clock,
+#cpu,
+#memory,
+#disk,
+#wireplumber,
+#tray,
+#custom-media {
+  padding: 0 10px;
+  margin: 4px 0;
+  background: @bg2;
+  border-radius: 0;
+}
+
+#clock { color: @cyn; }
+#wireplumber { color: @mag; }
+#wireplumber.muted { color: @red; }
+#cpu { color: @grn; }
+#memory { color: @ylw; }
+#disk { color: @blu; }
+#custom-media { color: @grn; }
+#custom-media.paused { color: @muted; }
+#tray { padding-right: 8px; }

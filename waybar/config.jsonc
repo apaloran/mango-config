@@ -1,0 +1,83 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "spacing": 6,
+
+  "modules-left": [
+    "custom/arch",
+    "ext/workspaces",
+    "custom/media"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "wireplumber",
+    "cpu",
+    "memory",
+    "disk",
+    "tray"
+  ],
+
+  "custom/arch": {
+    "format": " 󰣇 ",
+    "tooltip": false
+  },
+
+  "ext/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "format": "{name}",
+    "persistent-workspaces": {
+      "*": 5
+    }
+  },
+
+  "custom/media": {
+    "exec": "/home/ap/.config/waybar/scripts/mediaplayer.sh",
+    "return-type": "json",
+    "interval": 2,
+    "format": "{}",
+    "escape": true,
+    "max-length": 45,
+    "tooltip": true,
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous"
+  },
+
+  "clock": {
+    "format": "󰥔 {:%H:%M}",
+    "format-alt": "󰃭 {:%Y-%m-%d  %H:%M}",
+    "tooltip-format": "{:%A, %B %d %Y}"
+  },
+
+  "wireplumber": {
+    "format": "󰕾 {volume}%",
+    "format-muted": "󰝟 muted",
+    "on-click": "pavucontrol",
+    "scroll-step": 5
+  },
+
+  "cpu": {
+    "format": " {usage}%",
+    "tooltip": false,
+    "interval": 2
+  },
+
+  "memory": {
+    "format": " {used:0.1f}G",
+    "interval": 3
+  },
+
+  "disk": {
+    "interval": 30,
+    "path": "/",
+    "format": "󰋊 {free}"
+  },
+
+  "tray": {
+    "spacing": 8
+  }
+}
